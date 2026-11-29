@@ -1,18 +1,14 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { UserLogin } from '../services/user-login';
+import { Nav } from '../layout/nav/nav';
 
 @Component({
   selector: 'app-root',
-  // imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterOutlet, Nav],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
-  protected readonly title = signal('storefront-app');
-  userLogin: UserLogin;
-
-  constructor() {
-    this.userLogin = inject(UserLogin);
-  }
+  // You will inject your core AccountService here later to track auth state
 }
