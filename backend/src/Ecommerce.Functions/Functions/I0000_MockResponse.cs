@@ -14,7 +14,7 @@ public class I0000_MockResponse
         _logger = logger;
     }
 
-    [Function("I0000_MockResponse")]
+    [Function("MockResponse")]
     public async Task<HttpResponseData> ProcessMockRequest([HttpTrigger(AuthorizationLevel.Function, "get")] HttpRequestData request, CancellationToken cancellationToken)
     {
         _logger.LogTrace($"{nameof(I0000_MockResponse)} - {nameof(ProcessMockRequest)} - started.");
@@ -40,7 +40,7 @@ public class I0000_MockResponse
         var response = new HttpResponseMessage((HttpStatusCode)status)
         {
             Content = new StringContent(
-                $"{{\"statusCode\":{status},\"message\":\"Mock response for status code {status}\"}}",
+                $"Mock response for status code {status}",
                 System.Text.Encoding.UTF8,
                 "application/json")
         };
