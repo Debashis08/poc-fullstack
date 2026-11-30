@@ -32,6 +32,7 @@ builder.Services.AddOpenTelemetry()
 # endif
 
 // 4. Delegate all custom dependency injection to a separate method
+builder.Services.AddFusionCache();
 builder.Services.RegisterConfigurations(builder.Configuration);
 builder.Services.RegisterIntegrationsAndServices(builder.Configuration);
 
