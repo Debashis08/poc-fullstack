@@ -1,4 +1,5 @@
 using Azure.Monitor.OpenTelemetry.Exporter;
+using Ecommerce.Functions;
 using Ecommerce.Functions.Extensions;
 using FluentValidation;
 using Microsoft.Azure.Functions.Worker.Builder;
@@ -35,6 +36,7 @@ builder.Services.AddOpenTelemetry()
 builder.Services.AddFusionCache();
 builder.Services.RegisterConfigurations(builder.Configuration);
 builder.Services.RegisterIntegrationsAndServices(builder.Configuration);
+builder.Services.AddSfscTokenService();
 
 // 5. Build and run the host
 await builder.Build().RunAsync();
